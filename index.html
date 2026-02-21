@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Precision Practice Support | Reliable Remote Support for Modern Medical Practices</title>
+  <meta name="description" content="Precision Practice Support provides reliable remote administrative and scheduling services for modern medical practices—where front desks get their time back." />
+
+  <!-- Social sharing (update og:image when you have a logo) -->
+  <meta property="og:title" content="Precision Practice Support" />
+  <meta property="og:description" content="Reliable remote administrative and scheduling services for modern medical practices—where front desks get their time back." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon placeholder (add favicon.png to your site root) -->
+  <link rel="icon" href="favicon.png" />
+
+  <style>
+    :root{
+      --bg:#101728;
+      --card:#1a2745;
+      --muted:#c1cde9;
+      --text:#f4f7ff;
+      --accent:#8b5cf6;
+      --accent2:#22d3ee;
+      --border:rgba(255,255,255,.12);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+      --ring: rgba(139,92,246,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+      background:
+        radial-gradient(1000px 500px at 15% 0%, rgba(139,92,246,.22), transparent 55%),
+        radial-gradient(900px 520px at 85% 10%, rgba(34,211,238,.15), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 22px;}
+
+    /* Accessibility */
+    :focus-visible{
+      outline: none;
+      box-shadow: 0 0 0 6px var(--ring);
+      border-radius: 12px;
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *{transition:none !important; animation:none !important;}
+    }
+
+    header{
+      position:sticky; top:0; z-index:10;
+      background:rgba(16,23,40,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      text-decoration:none;
+    }
+    .brand-logo{width:36px; height:36px; flex-shrink:0;}
+    .brand-text{display:flex; flex-direction:column; gap:2px;}
+    .brand strong{font-size:15px; letter-spacing:.2px}
+    .brand span{font-size:12px; color:var(--muted)}
+
+    nav{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    nav a{
+      text-decoration:none;
+      font-size:13px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    nav a[aria-current="page"]{
+      background:rgba(255,255,255,.1);
+      color:var(--text);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      box-shadow:none;
+      transition:transform .04s ease, background .15s ease;
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{background:rgba(255,255,255,.09)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(122,162,255,.95), rgba(122,255,212,.6));
+      border-color:transparent;
+      color:#07101f;
+    }
+    .btn.primary:hover{filter:brightness(1.02)}
+    .btn.ghost{
+      background:rgba(255,255,255,.04);
+    }
+
+    /* Mobile menu */
+    .menu-btn{display:none}
+    .mobile-menu{
+      display:none;
+      padding: 0 0 14px;
+    }
+    .mobile-links{
+      display:grid;
+      gap:8px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      border-radius:14px;
+      padding:10px;
+    }
+    .mobile-links a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:10px 10px;
+      border-radius:12px;
+    }
+    .mobile-links a:hover{background:rgba(255,255,255,.06); color:var(--text);}
+    .mobile-links a[aria-current="page"]{background:rgba(255,255,255,.1); color:var(--text);}
+
+    .top-links{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding-top:14px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .top-links a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:6px 8px;
+      border-radius:8px;
+    }
+    .top-links a:hover{background:rgba(255,255,255,.06); color:var(--text);}
+    .top-links a[aria-current="page"]{background:rgba(255,255,255,.1); color:var(--text);}
+
+    .hero{padding:64px 0 28px;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:start;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;
+      line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    .subhead{
+      margin:0 0 18px;
+      font-size:18px;
+      color:var(--muted);
+      max-width:60ch;
+    }
+    .bullets{
+      display:flex; flex-direction:column; gap:10px;
+      margin:18px 0 22px;
+      padding:0;
+      list-style:none;
+      color:var(--text);
+    }
+    .bullets li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px; margin-top:6px;
+      background:var(--accent2);
+      flex:0 0 auto;
+    }
+    .card{
+      border:1px solid var(--border);
+      background:rgba(15,27,51,.72);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .card.pad{padding:18px}
+    .side-box h3{margin:0 0 6px; font-size:16px}
+    .side-box p{margin:0 0 14px; color:var(--muted); font-size:14px}
+    .mini{display:grid; gap:12px;}
+    .mini .item{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+    }
+    .mini .item b{display:block; margin-bottom:4px; font-size:13px}
+    .mini .item span{color:var(--muted); font-size:13px}
+
+    section{padding:34px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
+      margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:24px;
+      letter-spacing:-.3px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      max-width:70ch;
+      font-size:14px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:14px;
+    }
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:10px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0 0 12px; color:var(--muted); font-size:14px}
+    .list{margin:0; padding-left:18px; color:var(--muted); font-size:14px;}
+
+    .cta{
+      padding:28px;
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      background:linear-gradient(135deg, rgba(122,162,255,.18), rgba(122,255,212,.12));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .cta h2{margin:0 0 6px; font-size:22px}
+    .cta p{margin:0; color:var(--muted); max-width:70ch}
+
+    details{
+      border:1px solid var(--border);
+      border-radius:14px;
+      background:rgba(255,255,255,.04);
+      padding:12px 14px;
+    }
+    summary{cursor:pointer; font-weight:700; list-style:none;}
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:var(--muted); font-size:14px}
+
+    form{display:grid; gap:10px;}
+    label{font-size:13px; color:var(--muted)}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus{box-shadow: 0 0 0 6px var(--ring); border-color: rgba(122,162,255,.6);}
+    textarea{min-height:110px; resize:vertical}
+
+    .form-note{
+      margin:8px 0 0;
+      font-size:12px;
+      color:rgba(184,196,226,.85);
+    }
+
+    footer{
+      padding:28px 0 40px;
+      color:var(--muted);
+      font-size:13px;
+      border-top:1px solid var(--border);
+      margin-top:24px;
+    }
+    .fine{font-size:12px; color:rgba(184,196,226,.85)}
+    footer a{color:var(--muted); text-decoration:none;}
+    footer a:hover{text-decoration:underline; text-underline-offset:3px;}
+    footer a[aria-current="page"]{color:var(--text); text-decoration:underline; text-underline-offset:3px;}
+
+    @media (max-width: 900px){
+      h1{font-size:36px}
+      .hero-grid{grid-template-columns:1fr}
+      .grid3{grid-template-columns:1fr}
+      .grid2{grid-template-columns:1fr}
+      nav{display:none}
+      .menu-btn{display:inline-flex}
+      .brand span{display:none}
+      .brand-logo{width:32px; height:32px;}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Precision Practice Support Home">
+          <img src="logo.svg" alt="Precision Practice Support Logo" class="brand-logo" />
+          <div class="brand-text">
+            <strong>Precision Practice Support</strong>
+            <span>Where Front Desks Get Their Time Back</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" type="button">Menu</button>
+          <a class="btn primary" href="#contact">Schedule a Free Consultation</a>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <div class="mobile-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="top-links" aria-label="Page navigation">
+      <a href="#top" aria-current="page">Home</a>
+      <span>&middot;</span>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker" aria-label="Value proposition">
+              <span>Reliable Remote Support for Modern Medical Practices</span>
+            </div>
+
+            <h1>Where Front Desks Get Their Time Back</h1>
+
+            <p class="subhead">
+              Medical practices are under constant pressure—overloaded front desks, missed calls, scheduling bottlenecks, and staff burnout.
+              <strong>Precision Practice Support</strong> provides dependable, HIPAA-conscious remote administrative and scheduling services that help your practice run smoothly without adding in-office staff.
+            </p>
+
+            <ul class="bullets">
+              <li><span class="dot"></span><span><strong>Reduce missed calls and no-shows</strong></span></li>
+              <li><span class="dot"></span><span><strong>Improve patient flow and satisfaction</strong></span></li>
+              <li><span class="dot"></span><span><strong>Relieve front-desk workload without hiring</strong></span></li>
+            </ul>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="#contact">Schedule a Free Consultation</a>
+              <a class="btn" href="#services">Explore Services</a>
+            </div>
+
+            <p class="fine" style="margin-top:12px;">
+              No obligation. No pressure. Just a straightforward conversation about how we can support your practice.
+            </p>
+          </div>
+
+          <aside class="card pad side-box" aria-label="Highlights">
+            <h3>What We Help With</h3>
+            <p>Remote support that integrates into your existing workflows and systems.</p>
+
+            <div class="mini">
+              <div class="item">
+                <b>Scheduling & Patient Coordination</b>
+                <span>Keep schedules full and patients informed.</span>
+              </div>
+              <div class="item">
+                <b>Administrative Support</b>
+                <span>Referrals, follow-ups, and day-to-day tasks.</span>
+              </div>
+              <div class="item">
+                <b>Practice Systems & Online Presence</b>
+                <span>Web, intake, and patient access improvements.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>About Precision Practice Support</h2>
+            <p>Healthcare experience, operational precision, and reliable support—built for today’s practices.</p>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <p style="margin-top:0;">
+            <strong>Precision Practice Support</strong> was created to help medical practices regain control of their front-desk operations without the burden of hiring, training, or managing additional in-office staff.
+          </p>
+          <p>
+            Our services are led by a healthcare professional with hands-on experience in <strong>Ear, Nose, and Throat (ENT) practices</strong>, bringing a deep understanding of specialty clinic workflows, patient scheduling complexities, referral coordination, and daily administrative demands.
+          </p>
+          <p style="margin-bottom:0;">
+            We work as an extension of your team—quietly, efficiently, and reliably—so your staff can focus on what matters most: patient care.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Services</h2>
+            <p>Comprehensive remote support designed to reduce workload, improve patient flow, and support clinic operations.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card pad">
+            <div class="pill">Scheduling & Patient Coordination</div>
+            <h3>Keep the schedule full</h3>
+            <p>Reliable appointment management that keeps your patients informed and your day moving.</p>
+            <ul class="list">
+              <li>Scheduling and rescheduling</li>
+              <li>Reminders and confirmations</li>
+              <li>Intake coordination</li>
+              <li>No-show reduction support</li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <div class="pill">Administrative Support</div>
+            <h3>Reduce administrative load</h3>
+            <p>Dependable back-office assistance to keep your practice organized and responsive.</p>
+            <ul class="list">
+              <li>Referral coordination</li>
+              <li>Insurance verification (basic)</li>
+              <li>Prior authorization tracking</li>
+              <li>Patient communication</li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <div class="pill">Systems & Online Presence</div>
+            <h3>Improve patient access</h3>
+            <p>Modern systems that support efficiency and simplify patient intake.</p>
+            <ul class="list">
+              <li>Professional practice websites</li>
+              <li>Online intake & scheduling setup</li>
+              <li>Google Business Profile optimization</li>
+              <li>Website maintenance</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="fine" style="margin-top:12px;">
+          Specialty experience supporting ENT practices. Services are tailored to your workflows and staffing .
+        </p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Service Packages & Pricing</h2>
+            <p>Transparent starting points with flexibility based on coverage hours, systems, and scope.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card pad">
+            <div class="pill">Essential Scheduling</div>
+            <h3>Starting at $750 / month</h3>
+            <p>Scheduling and patient coordination support for small practices needing consistency.</p>
+            <ul class="list">
+              <li>Scheduling & rescheduling</li>
+              <li>Reminders & confirmations</li>
+              <li>Intake coordination</li>
+              <li>Dedicated support contact</li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <div class="pill">Administrative Support Plus</div>
+            <h3>Starting at $1,400 / month</h3>
+            <p>Expanded support for referrals, follow-ups, and daily administrative workflows.</p>
+            <ul class="list">
+              <li>Everything in Essential</li>
+              <li>Referrals & follow-ups</li>
+              <li>Insurance verification (basic)</li>
+              <li>Prior auth tracking</li>
+            </ul>
+          </div>
+
+          <div class="card pad">
+            <div class="pill">Complete Practice Support</div>
+            <h3>Starting at $2,200 / month</h3>
+            <p>Comprehensive front-desk and administrative support as an extension of your team.</p>
+            <ul class="list">
+              <li>Full coverage support</li>
+              <li>Workflow optimization</li>
+              <li>Monthly check-ins</li>
+              <li>Priority support</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card pad" style="margin-top:14px;">
+          <div class="pill">Optional Add-On</div>
+          <h3>Practice Systems & Online Presence — starting at $750 (one-time)</h3>
+          <p style="margin-bottom:0;">
+            Professional practice websites, online intake and scheduling setup, Google Business Profile optimization, and maintenance options.
+          </p>
+          <p class="fine" style="margin-bottom:0;">Pricing may vary based on coverage hours, system complexity, and service scope.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Ready to Lighten the Load at Your Front Desk?</h2>
+            <p>
+              If your staff is stretched thin, calls are going unanswered, or scheduling is becoming a daily challenge,
+              Precision Practice Support can help—without adding in-office staff.
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+            <a class="btn primary" href="#contact">Schedule a Free Consultation</a>
+            <a class="btn" href="#faq">Read FAQs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>FAQ</h2>
+            <p>Answers to common questions about privacy, onboarding, access, and coverage.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <details>
+            <summary>Is Precision Practice Support HIPAA-compliant?</summary>
+            <p>We operate using HIPAA-conscious workflows and strict confidentiality standards. We work within your systems and policies, and a Business Associate Agreement (BAA) can be provided as needed.</p>
+          </details>
+
+          <details>
+            <summary>How does onboarding work?</summary>
+            <p>After a consultation, we review your workflows and systems, coordinate access, establish communication protocols, and align on expectations. Most practices onboard within 1–2 weeks depending on complexity.</p>
+          </details>
+
+          <details>
+            <summary>Will you work within our existing systems?</summary>
+            <p>Yes. We integrate into your current scheduling, EHR, and communication systems whenever possible, adapting our processes to match your practice’s standards.</p>
+          </details>
+
+          <details>
+            <summary>How do you access our systems securely?</summary>
+            <p>Access is handled using your preferred methods such as role-based credentials, VPN, or approved remote access tools, following your security policies and access guidelines.</p>
+          </details>
+
+          <details>
+            <summary>What hours do you provide coverage?</summary>
+            <p>Coverage is customized based on your needs. We offer flexible scheduling support during standard business hours, with options to adjust as your practice grows.</p>
+          </details>
+
+          <details>
+            <summary>Can services be scaled up or down?</summary>
+            <p>Yes. Our support levels are flexible, allowing you to adjust coverage based on volume, staffing changes, and operational needs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Contact / Consultation</h2>
+            <p>Schedule a free consultation. No obligation—just a straightforward conversation about your practice’s needs.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card pad">
+            <h3 style="margin-top:0;">Schedule a Free Consultation</h3>
+            <p>Complete the form and we’ll reach out to schedule a convenient time to connect.</p>
+
+            <!-- Safe default: mailto draft. Replace CONTACT_EMAIL below. -->
+            <form id="consultForm">
+              <div>
+                <label for="practice">Practice Name</label>
+                <input id="practice" name="practice" type="text" placeholder="e.g., Lakeside ENT Clinic" required />
+              </div>
+              <div>
+                <label for="name">Contact Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required />
+              </div>
+
+              <div class="grid2" style="gap:10px;">
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@practice.com" required />
+                </div>
+                <div>
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" placeholder="(###) ###-####" />
+                </div>
+              </div>
+
+              <div>
+                <label for="specialty">Practice Type / Specialty</label>
+                <input id="specialty" name="specialty" type="text" placeholder="ENT, Primary Care, Ortho, etc." />
+              </div>
+
+              <div>
+                <label for="help">Brief Description of Support Needed</label>
+                <textarea id="help" name="help" placeholder="Tell us what you’d like help with (scheduling, referrals, missed calls, etc.)."></textarea>
+              </div>
+
+              <button class="btn primary" type="submit">Request Consultation</button>
+              <p class="form-note" id="formNote">
+                Please avoid including PHI in this form. We’ll follow up securely.
+              </p>
+            </form>
+          </div>
+
+          <div class="card pad">
+            <h3 style="margin-top:0;">What to Expect</h3>
+            <ul class="list">
+              <li>A brief discussion about your practice and staffing </li>
+              <li>Review of scheduling or administrative challenges</li>
+              <li>Overview of how our services work</li>
+              <li>Clear next steps, if appropriate</li>
+            </ul>
+
+            <div style="height:14px"></div>
+
+            <h3>Confidentiality & Professionalism</h3>
+            <p style="margin-bottom:0;">
+              We understand the importance of privacy in healthcare environments. All consultations are handled with respect for patient confidentiality and professional standards.
+            </p>
+
+            <div style="height:14px"></div>
+
+            <p class="fine" style="margin:0;">
+              Tip: when you’re ready, we can connect this form to a secure provider (Formspree/Jotform/CRM) and add spam protection.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--text);">Precision Practice Support</strong><br/>
+          <span>Reliable Remote Support for Modern Medical Practices</span><br/>
+          <span>Where Front Desks Get Their Time Back</span>
+        </div>
+        <div class="fine">
+          © <span id="year"></span> Precision Practice Support. All rights reserved.
+        </div>
+      </div>
+      <p class="fine" style="margin-top:10px;">
+        <a href="#top" aria-current="page">Home</a> &middot;
+        <a href="#contact">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = mobileMenu.style.display === "block";
+        mobileMenu.style.display = isOpen ? "none" : "block";
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      // Close menu when clicking a link
+      mobileMenu.addEventListener("click", (e) => {
+        const a = e.target.closest("a");
+        if (!a) return;
+        mobileMenu.style.display = "none";
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    // Contact form -> mailto draft (no backend needed)
+    // Replace with your business email:
+    const CONTACT_EMAIL = "prcsnprctcspprt@gmail.com";
+
+    const form = document.getElementById("consultForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const data = new FormData(form);
+      const practice = (data.get("practice") || "").toString().trim();
+      const name = (data.get("name") || "").toString().trim();
+      const email = (data.get("email") || "").toString().trim();
+      const phone = (data.get("phone") || "").toString().trim();
+      const specialty = (data.get("specialty") || "").toString().trim();
+      const help = (data.get("help") || "").toString().trim();
+
+      const subject = encodeURIComponent(`Consultation Request — ${practice || "Practice"}`);
+      const body = encodeURIComponent(
+`New consultation request:
+
+Practice: ${practice}
+Contact: ${name}
+Email: ${email}
+Phone: ${phone}
+Specialty: ${specialty}
+
+Support Needed:
+${help}
+
+(Submitted from the website contact form. Please avoid PHI in this email chain.)`
+      );
+
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+    });
+  </script>
+</body>
+</html>
